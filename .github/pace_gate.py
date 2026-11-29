@@ -8,7 +8,10 @@ more of the blog (onradar: 3% indexed -> 1 new article/week).
 
 An "article" = a root-level *.html that is not one of the site's fixed pages,
 or a new _posts/*.md. Counted as ADDED in the last `window_days` days on the
-committed branch, so it works the same for a pull request and a direct push.
+reviewed revision, so the same check works for a pull request, a direct push
+and the pace-gate commit status posted by ai-os.
+
+    python3 .github/pace_gate.py [--rev SHA]
 """
 import json
 import re
@@ -16,11 +19,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CFG = json.loads((Path(__file__).resolve().parent / "pace.json").read_text())
+
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], capture_output=True, text=True)
+
+
+ARGS = sys.argv[1:]
+REV = ARGS[ARGS.index("--rev") + 1] if "--rev" in ARGS else "HEAD"
+ROOT = Path(git("rev-parse", "--show-toplevel").stdout.strip())
+
+_cfg = git("show", f"{REV}:.github/pace.json")
+CFG = json.loads(_cfg.stdout) if _cfg.returncode == 0 else json.loads((ROOT / ".github/pace.json").read_text())
 PER_WEEK = int(CFG["per_week"])
 WINDOW = int(CFG["window_days"])
-REV = sys.argv[1] if len(sys.argv) > 1 else "HEAD"
 
 FIXED = {
     "index.html", "blog.html", "about.html", "contact.html", "privacy.html",
@@ -31,10 +42,8 @@ FIXED = {
 
 
 def added_files(days: int) -> list[str]:
-    out = subprocess.run(
-        ["git", "log", f"--since={days}.days", "--diff-filter=A", "--name-only",
-         "--pretty=format:", REV],
-        cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = git("log", f"--since={days}.days", "--diff-filter=A", "--name-only",
+              "--pretty=format:", REV).stdout
     return [p.strip() for p in out.splitlines() if p.strip()]
 
 
