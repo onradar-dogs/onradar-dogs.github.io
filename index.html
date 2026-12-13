@@ -7,6 +7,7 @@
 <meta name="description" content="Dog breed profiles, practical care guides, honest gear reviews and breed comparison tools for dog owners.">
 <link rel="canonical" href="https://onradar-dogs.github.io/">
 <meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap">
 <style id="od-ds">
 :root{--red:#c41e1e;--ink:#1a1a2e;--paper:#f5f1eb;--page:#ffffff;--muted:#6b6260;--line:#d9d2cb;--gold:#b8952e;--link:#0066cc;
 --display:"UnifrakturMaguntia","Palatino Linotype","Georgia Pro",Georgia,serif;--body:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;--r:0px;--wrap:1200px}
@@ -56,7 +57,8 @@ img{max-width:100%;height:auto}
 .band{background:var(--page)}
 /* hero — tabloid front page */
 .hero-home{max-width:var(--wrap);margin:0 auto;padding:48px 28px 44px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr);gap:40px;align-items:center;border-bottom:4px solid var(--red)}
-.hero-home h1{margin:0 0 16px;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.hero-home h1{margin:0 0 18px;font-size:clamp(36px,5.2vw,72px);line-height:1;letter-spacing:0}
+.hero-home .label{color:var(--red);font-weight:700;letter-spacing:.18em}
 .hero-home h1 em{color:var(--red);font-style:normal}
 .hero-home .intro{margin:0 0 24px;max-width:520px;font-size:19px;color:var(--muted)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
@@ -64,17 +66,19 @@ img{max-width:100%;height:auto}
 .hero-figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border:0;box-shadow:0 4px 20px rgba(0,0,0,.08)}
 .hero-figure figcaption{position:absolute;right:0;bottom:-26px;font:italic 11px/1 var(--body);color:var(--muted);padding:4px 10px;background:var(--paper);border:1px solid var(--line)}
 /* paths — tabloid sections */
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .path{background:var(--page);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
 .path:hover{border-color:var(--red)}
-.path h3{font-family:var(--body);font-size:16px;margin:4px 0 0;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.path .kicker{margin:0;font:700 10px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.path h3{font-family:var(--display);font-size:28px;margin:2px 0 0;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.15}
+.path .meta{display:block;font-size:12px;color:var(--muted)}
 .path p{margin:0;color:var(--muted)}
 .path ul{margin:6px 0 10px;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
 .path li a{text-decoration:none;color:var(--ink)}.path li a:hover{text-decoration:underline}
 .path .arrow{margin-top:auto;align-self:flex-start}
 /* numbers — tabloid stats */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:32px 28px;background:var(--page);border-top:3px solid var(--red);border-bottom:3px solid var(--red)}
-.num{text-align:center}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:8px 0 0;background:transparent;border:0}
+.num{text-align:left;border-top:3px solid var(--red);padding-top:14px}
 .num b{display:block;font:400 clamp(44px,4.5vw,60px)/1 var(--display);color:var(--ink)}
 .num b small{display:block;font-size:.35em;margin-top:6px;color:var(--muted);font-family:var(--body);text-transform:uppercase;letter-spacing:.06em}
 .num p{margin:10px 0 8px;font-size:14px;color:var(--muted)}
@@ -90,7 +94,7 @@ img{max-width:100%;height:auto}
 .card h2 a::after,.card h3 a::after{content:"";position:absolute;inset:0}
 .card p{margin:0;font-size:15px;color:var(--muted);padding:6px 18px 14px}
 .card .card-date{font-size:12px;color:var(--muted);padding:0 18px 14px;margin:0}
-.card:first-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0;border-bottom:4px solid var(--red)}
+.card:first-child{grid-column:1 / -1;border-bottom:4px solid var(--red)}
 .card:first-child .kicker{padding:20px 22px 0}
 .card:first-child h2{font-size:clamp(24px,2.8vw,34px);padding:4px 22px 0}
 .card:first-child p{padding:6px 22px 18px}
@@ -201,19 +205,19 @@ img{max-width:100%;height:auto}
 <header class="sc-topbar">
   <div class="sc-topbar-inner">
     <a class="sc-topbar-brand" href="/">OnRadar <small>Dog breeds &hearts; gear</small></a>
-    <nav aria-label="Main"><ul class="sc-topbar-nav"><li><a href="/blog.html">All guides</a></li><li><a href="/blog.html#dachs">Dachshund</a></li><li><a href="/blog.html#national">National Days</a></li><li><a href="/blog.html#gear">Gear & Reviews</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="sc-topbar-nav"><li><a href="/blog.html">All guides</a></li><li><a href="/blog.html#dachs">Dachshund</a></li><li><a href="/blog.html#national">National Days</a></li><li><a href="/blog.html#gear">Gear & Reviews</a></li><li class="cta"><a href="/breed-comparison.html">Compare Breeds</a></li></ul></nav>
     <details class="od-menu"><summary>&#x2261;</summary><nav class="od-panel" aria-label="Mobile"><a href="/blog.html">All guides</a><a href="/blog.html#dachs">Dachshund</a><a href="/blog.html#national">National Days</a><a href="/blog.html#gear">Gear & Reviews</a><div class="minor"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial policy</a><a href="/sitemap.html">Sitemap</a></div></nav></details>
   </div>
 </header>
 
 <section class="hero-home">
   <div>
-    <p class="label">Your dog breed reference</p>
-    <h1>OnRadar <em>Dogs</em></h1>
-    <p class="intro">Breed notes, care guides and honest gear reviews — plus a breed comparator to see how dogs stack up side by side.</p>
+    <p class="label">The breed desk · Issue 01 · Dachshund</p>
+    <h1>Field notes for the <em>Dogs</em> we actually live with</h1>
+    <p class="intro">Straight answers on training, coats, gear and the small daily problems of a long-bodied dog — checked against sources, not folklore.</p>
     <div class="hero-actions">
-      <a class="btn" href="/blog.html">Browse all guides &rarr;</a>
-      
+      <a class="btn" href="/breed-comparison.html">Compare breeds side by side</a>
+      <a class="arrow" href="/blog.html">Read the latest files &rarr;</a>
     </div>
   </div>
   <figure class="hero-figure">
@@ -228,22 +232,25 @@ img{max-width:100%;height:auto}
   <p class="sec-lead">Three sections cover everything from dachshund care to national breed days and gear reviews. Each guide works with the companion breed comparator.</p>
   <div class="paths">
     <div class="path">
+      <p class="kicker">Breed file</p>
       <h3>Dachshund</h3>
       <p>Long-backed, brave and clever — guides on care, training, behaviour and everything the wiener dog owner needs.</p>
       <ul>
         <li><a href="/dachshund-dog-guide.html">The Ultimate Dachshund Dog Guide</a></li>
       </ul>
-      <a class="arrow" href="/blog.html#dachs">All dachshund guides &rarr;</a>
+      <a class="arrow" href="/blog.html#dachs">Open the Dachshund file &rarr;</a>
     </div>
     <div class="path">
+      <p class="kicker">Calendar</p>
       <h3>National Days</h3>
       <p>Every breed's special day with history, care tips and celebration ideas.</p>
       <ul>
         <li><a href="/national-days.html">National days calendar</a></li>
       </ul>
-      <a class="arrow" href="/blog.html#national">All national days &rarr;</a>
+      <a class="arrow" href="/blog.html#national">See the calendar &rarr;</a>
     </div>
     <div class="path">
+      <p class="kicker">Buyer's desk</p>
       <h3>Gear &amp; Reviews</h3>
       <p>Harness fit, coat size charts, health tech and honest product comparisons.</p>
       <ul>
@@ -253,22 +260,17 @@ img{max-width:100%;height:auto}
         <li><a href="/dog-health-monitoring-technology-2026.html">Moved</a></li>
         <li><a href="/pet-insurance-expansion-and-coverage-2026.html">Moved</a></li>
       </ul>
-      <a class="arrow" href="/blog.html#gear">All gear guides &rarr;</a>
+      <a class="arrow" href="/blog.html#gear">Browse gear files &rarr;</a>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <p class="label">02 / Latest articles</p>
-  <h2>Recent guides</h2>
+  <h2>Fresh from the desk</h2>
   <p class="sec-lead">Newest articles first. Each guide includes a working tool or links to the breed comparator.</p>
   <div class="cards">
-    <article class="card"><p class="kicker">Dachshund Training</p><h2><a href="/dachshund-wont-potty-in-rain.html">Dachshund Won&#x27;t Potty in the Rain: Wet-Weather Routine</a></h2><p>Dachshund won&#x27;t potty in the rain? Use this wet-weather routine: umbrella, one covered spot, a potty cue and rewards to stop indoor accidents.</p></article>
-        <article class="card"><p class="kicker">Dachshund Grooming</p><h2><a href="/dachshund-nail-trimming-when-dog-fights.html">Dachshund Nail Trimming: When Your Dog Fights It</a></h2><p>Dachshund nail trimming when your dog fights it: support the long back, shave black nails safely and follow a gentle step-by-step desensitization plan.</p></article>
-        <article class="card"><p class="kicker">Dachshund Grooming</p><h2><a href="/wirehaired-dachshund-coat-grooming.html">Wirehaired Dachshund Grooming by Coat: Pin, Harsh, Silky</a></h2><p>Wirehaired Dachshund grooming by coat texture: sort pin, harsh, soft and silky wire with a quick checker, then choose brushing, hand-stripping or a trim.</p></article>
-        <article class="card"><p class="kicker">Dachshund Training</p><h2><a href="/dachshund-crate-free-roaming.html">Crate Training vs Free Roaming a Dachshund</a></h2><p>Crate Training vs Free Roaming a Dachshund? Compare crates, pens and gated rooms, then use the setup checker to plan an easier departure for your dog.</p></article>
-        <article class="card"><p class="kicker">Dachshund Training</p><h2><a href="/dachshund-prey-drive-loose-leash-training.html">Dachshund Prey Drive on Walks: A Loose-Leash Training Plan</a></h2><p>Dachshund prey drive on walks is real. Learn a step-by-step loose-leash training plan for squirrel and critter lunging that respects your dog&#x27;s instincts.</p></article>
-        <article class="card"><p class="kicker">OnRadar Dogs</p><h2><a href="/best-dachshund-dog-food.html">Best Dachshund Dog Food: Nourishing Our Long-Bodied Companions</a></h2><p>Discover the best dachshund dog food for every stage of your long-bodied friend's life. Learn about nutrition, common issues, and top recommendations for a…</p></article>
+    <article class="card"><p class="kicker">OnRadar Dogs</p><h2><a href="/best-dachshund-dog-food.html">Best Dachshund Dog Food: Nourishing Our Long-Bodied Companions</a></h2><p>Discover the best dachshund dog food for every stage of your long-bodied friend's life. Learn about nutrition, common issues, and top recommendations for a…</p></article>
     <article class="card"><p class="kicker">OnRadar Dogs</p><h2><a href="/best-training-for-stubborn-dachshunds.html">Best Training for Stubborn Dachshunds: A Kind Plan</a></h2><p>Best training for stubborn Dachshunds starts with rewards and clear cues. Build a kinder routine with practical techniques, a session planner, and helpful FAQs.</p></article>
     <article class="card"><p class="kicker">OnRadar Dogs</p><h2><a href="/breeds.html">Dachshund Breed Guides: Temperament, Coat, Health and Breeding | OnRadar Dogs</a></h2><p>Every OnRadar Dogs breed guide in one place: Dachshund temperament, coat colours and shedding, common health problems, IVDD, genetic screening and responsible breeding.</p></article>
     <article class="card"><p class="kicker">OnRadar Dogs</p><h2><a href="/dachshund-aggression-training.html">Dachshund Aggression Training | Community-Driven Guide</a></h2><p>🐾 DACHSHUND TRIBE · others like you · shared journey · force‑free</p></article>
@@ -278,20 +280,20 @@ img{max-width:100%;height:auto}
   <div style="margin-top:20px;text-align:center"><a class="btn" href="/blog.html">View all guides &rarr;</a></div>
 </section>
 
-<section class="sec band">
+<section class="sec">
   <p class="label">03 / By the numbers</p>
   <h2>OnRadar Dogs in figures</h2>
   <div class="nums">
     <div class="num"><b>300+<small>breed profiles</small></b><p>covered across national days and in-depth breed guides</p><a href="/dachshund-dog-guide.html">Source &rarr;</a></div>
     <div class="num"><b>40+<small>articles</small></b><p>on dachshund care, gear reviews and breed celebrations</p><a href="/breeds.html">Source &rarr;</a></div>
-    <div class="num"><b>2-3<small>ras obok siebie</small></b><p>porownaj w kg/cal/krokach, temperamencie i kosztach utrzymania</p></div>
+    <div class="num"><b>2-3<small>ras obok siebie</small></b><p>porownaj w kg/cal/krokach, temperamencie i kosztach utrzymania</p><a href="/breed-comparison.html">Source &rarr;</a></div>
     <div class="num"><b>0<small>sign-ups</small></b><p>no email list, no account, never.</p><a href="/best-training-for-stubborn-dachshunds.html">Source &rarr;</a></div>
   </div>
 </section>
 
 <section class="sec">
   <p class="label">04 / How it works</p>
-  <h2>How we build each guide</h2>
+  <h2>How a file gets written</h2>
   <ol class="steps">
     <li><h3>Pick a breed</h3><p>We find the real questions owners ask in forums, groups and comments across dozens of breeds.</p></li>
     <li><h3>Check the facts</h3><p>Every figure and source is linked to the origin so you can verify it.</p></li>
@@ -304,11 +306,11 @@ img{max-width:100%;height:auto}
 <section class="closing">
   <div class="sec">
     <div>
-      <h2>Ready to compare breeds?</h2>
-      <p>Browse all guides or try the breed comparator — see how 2-3 breeds stack up side by side on size, temperament, cost and more.</p>
+      <h2>Put two breeds on the same page before you choose.</h2>
+      <p>Open the breed comparator — 2-3 breeds side by side on size, temperament, coat, exercise and monthly cost.</p>
     </div>
     <div>
-      
+      <a class="btn" href="/breed-comparison.html">Compare breeds &rarr;</a>
       <ul class="checks">
         <li>Evidence-based approach</li>
         <li>Working tools on every page</li>
@@ -324,5 +326,6 @@ img{max-width:100%;height:auto}
     <nav class="sc-footer-nav" aria-label="Footer"><a href="/blog.html">All guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial policy</a><a href="/disclosure.html">Disclosure</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Sitemap</a></nav>
   </div>
 </footer>
+<script>window.dataLayer=window.dataLayer||[];function odTrack(n,p){window.dataLayer.push(Object.assign({event:"od_breed_"+n,site:"onradar-dogs"},p||{}));if(window.gtag)window.gtag("event","od_breed_"+n,p||{});}document.addEventListener("click",function(e){var a=e.target.closest("[data-od-from]");if(a)odTrack("cta_click",{from:a.dataset.odFrom});});</script>
 </body>
 </html>
